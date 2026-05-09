@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Döviz Pro - Kurulum ve Yayın Dökümantasyonu</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --line: #e2e8f0;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f766e;
+            --warn: #b45309;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Open Sans", Arial, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, #f8fafc 0%, #ecfeff 100%);
+            line-height: 1.6;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 16px 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b132b 0%, #0f766e 70%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            color: #0b132b;
+        }
+
+        h3 {
+            margin: 14px 0 6px;
+            font-size: 16px;
+            color: #0b132b;
+        }
+
+        p, li {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        ul, ol {
+            margin: 8px 0 8px 18px;
+            padding: 0;
+        }
+
+        code {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0b132b;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+        }
+
+        pre {
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .note {
+            border: 1px solid #fed7aa;
+            background: #fff7ed;
+            color: var(--warn);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .ok {
+            border: 1px solid #86efac;
+            background: #f0fdf4;
+            color: #166534;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        @media (min-width: 960px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .footer {
+            margin-top: 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <section class="header">
+            <h1>Döviz Pro Kurulum ve Yayın Dökümantasyonu</h1>
+            <p>Web hosting üzerinde sıfırdan kurulum, cron yapılandırması, ilk giriş ve bakım adımları.</p>
+        </section>
+
+        <section class="card">
+            <h2>1) Sunucu Gereksinimleri</h2>
+            <ul>
+                <li>PHP <strong>8.2+</strong></li>
+                <li>MySQL 8+ veya MariaDB 10.5+</li>
+                <li>Apache/Nginx + URL Rewrite</li>
+                <li>Etkin PHP eklentileri: <code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>curl</code>, <code>json</code>, <code>ctype</code>, <code>fileinfo</code>, <code>tokenizer</code>, <code>xml</code>, <code>bcmath</code></li>
+            </ul>
+            <div class="note">
+                Not: Hosting panelinde domain kökünü mümkünse proje <code>public</code> klasörüne yönlendirin.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2) Dosya Yükleme</h2>
+            <ol>
+                <li>Yazılım dosyalarını hosting’e yükleyin (zip açarak ya da FTP ile).</li>
+                <li><code>storage</code> ve <code>bootstrap/cache</code> klasörlerinin yazılabilir olduğundan emin olun.</li>
+                <li>Domain ile siteyi açın.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>3) Installer Akışı</h2>
+            <p>İlk açılışta sistem kurulu değilse sizi otomatik olarak <code>/install</code> ekranına yönlendirir.</p>
+            <h3>Formda girilecek alanlar</h3>
+            <ul>
+                <li>Uygulama bilgileri: <code>Site Adı</code>, <code>Site URL</code></li>
+                <li>Veritabanı bilgileri: <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code></li>
+                <li>Kurulum modu:
+                    <ul>
+                        <li><strong>Boş kurulum</strong> (<code>migrate + seed</code>)</li>
+                        <li><strong>SQL import</strong> (dosya yükleme veya SQL metni yapıştırma)</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>Installer neler yapar?</h3>
+            <ul>
+                <li><code>.env</code> dosyasını yazar ve uygulama anahtarını üretir.</li>
+                <li>Veritabanı bağlantısını test eder, istenirse DB oluşturur.</li>
+                <li>Seçime göre migration/seed veya SQL import yapar.</li>
+                <li>Demo kullanıcıları hazırlar.</li>
+                <li>Kurulumu kilitlemek için <code>storage/app/installed.lock</code> dosyasını oluşturur.</li>
+            </ul>
+            <div class="ok">
+                Kurulum tamamlandıktan sonra <code>/install</code tekrar açılamaz, otomatik olarak ana sayfaya yönlenir.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>4) Kurulum Sonrası Demo Hesaplar</h2>
+            <div class="grid grid-2">
+                <div>
+                    <p><strong>Admin</strong></p>
+                    <p>E-posta: <code>admin@dovizpro.local</code><br>Şifre: <code>Admin12345!</code></p>
+                </div>
+                <div>
+                    <p><strong>Demo User</strong></p>
+                    <p>E-posta: <code>user@dovizpro.local</code><br>Şifre: <code>User12345!</code></p>
+                </div>
+            </div>
+            <div class="note">
+                Canlıya aldıktan sonra bu şifreleri hemen değiştirin.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>5) Cron Kurulumu (Önemli)</h2>
+            <p>Kur verilerinin saatlik güncellenmesi için cron zorunludur.</p>
+
+            <h3>Önerilen yöntem: Laravel Scheduler (her dakika)</h3>
+            <p>Hosting cron paneline aşağıdaki görevi ekleyin:</p>
+            <pre>/usr/local/bin/php /home/USERNAME/public_html/artisan schedule:run >> /dev/null 2>&1</pre>
+            <p>Zamanlama: <strong>*/1 * * * *</strong> (her dakika)</p>
+
+            <h3>Alternatif yöntem: Direkt saatlik veri çekme</h3>
+            <pre>/usr/local/bin/php /home/USERNAME/public_html/artisan market:fetch >> /dev/null 2>&1</pre>
+            <p>Zamanlama: <strong>0 * * * *</strong> (her saat başı)</p>
+
+            <div class="note">
+                PHP yolu hostinge göre değişebilir. Örn: <code>/usr/bin/php</code> veya <code>/opt/cpanel/ea-php82/root/usr/bin/php</code>.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>6) Yönetim ve API Notları</h2>
+            <ul>
+                <li>Admin panel: <code>/admin/dashboard</code></li>
+                <li>Kullanıcı paneli: <code>/profile</code></li>
+                <li>API dokümantasyon: <code>/api-dokumantasyon</code></li>
+                <li>Korunan API uçları: <code>/api/v1/*</code> (API Key gerekir)</li>
+            </ul>
+            <p>Scheduler içinde çalışan görev: <code>market:fetch</code> (routes/console.php içinde saatlik tanımlı).</p>
+        </section>
+
+        <section class="card">
+            <h2>7) Güncelleme Prosedürü</h2>
+            <ol>
+                <li>Mevcut dosyaların yedeğini alın.</li>
+                <li>Yeni sürüm dosyalarını yükleyin.</li>
+                <li>SSH varsa: <code>composer install --no-dev --optimize-autoloader</code></li>
+                <li>SSH varsa: <code>php artisan migrate --force</code></li>
+                <li>Gerekirse cache temizleyin: <code>php artisan optimize:clear</code></li>
+            </ol>
+            <div class="note">
+                SSH yoksa installer migration/seed veya SQL import ile ilk kurulum yapar; güncelleme için hosting panelinden SQL ve dosya yönetimi ile ilerleyin.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>8) Sık Karşılaşılan Sorunlar</h2>
+            <h3>/install açılmıyor</h3>
+            <p><code>storage/app/installed.lock</code> dosyası vardır. Kurulumu yeniden başlatmak için lock dosyasını kaldırın (ve gerekiyorsa DB’yi temizleyin).</p>
+
+            <h3>500 Hatası</h3>
+            <p><code>storage</code> ve <code>bootstrap/cache</code> yazma izinlerini kontrol edin.</p>
+
+            <h3>Veri güncellenmiyor</h3>
+            <p>Cron görevini kontrol edin. Test için manuel çalıştırın: <code>php artisan market:fetch</code>.</p>
+
+            <h3>DB bağlantı hatası</h3>
+            <p><code>.env</code> içindeki DB host/port/ad/kullanıcı/şifre değerlerini doğrulayın.</p>
+        </section>
+
+        <p class="footer">Döviz Pro - Kurulum Dokümanı</p>
+    </div>
+</body>
+</html>
+
